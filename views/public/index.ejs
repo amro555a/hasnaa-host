@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= settings.site_name %> - <%= settings.site_tagline %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="bg-animation">
+    <div class="stars"></div>
+    <div class="stars2"></div>
+    <div class="stars3"></div>
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+  </div>
+
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="/" class="logo">
+        <span class="logo-icon">🌙</span>
+        <span class="logo-text"><%= settings.site_name %></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#features">المميزات</a></li>
+        <li><a href="#services">الخدمات</a></li>
+        <li><a href="#plans">الخطط</a></li>
+        <li><a href="#testimonials">آراء العملاء</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+      <a href="#plans" class="btn btn-primary">ابدأ الآن</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          متاح 24/7 - دعم فني فوري
+        </div>
+        <h1 class="hero-title">
+          <%- settings.hero_title %>
+        </h1>
+        <p class="hero-subtitle"><%= settings.hero_subtitle %></p>
+        <div class="hero-cta">
+          <a href="#plans" class="btn btn-primary btn-lg">
+            <span>شاهد الخطط</span>
+            <i class="fas fa-arrow-left"></i>
+          </a>
+          <a href="#features" class="btn btn-ghost btn-lg">
+            <i class="fas fa-play-circle"></i>
+            <span>اعرف أكثر</span>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num" data-target="5000">0</div>
+            <div class="stat-label">عميل سعيد</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" data-target="99.9">0</div>
+            <div class="stat-label">% uptime</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num" data-target="24">0</div>
+            <div class="stat-label">ساعة دعم</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="floating-card card-1">
+          <i class="fas fa-server"></i>
+          <div>
+            <div class="card-title">سيرفر #1</div>
+            <div class="card-status">● Online</div>
+          </div>
+        </div>
+        <div class="floating-card card-2">
+          <i class="fas fa-shield-halved"></i>
+          <div>
+            <div class="card-title">محمي</div>
+            <div class="card-status">DDoS Protection</div>
+          </div>
+        </div>
+        <div class="floating-card card-3">
+          <i class="fas fa-bolt"></i>
+          <div>
+            <div class="card-title">السرعة</div>
+            <div class="card-status">10 Gbps</div>
+          </div>
+        </div>
+        <div class="hero-circle"></div>
+        <div class="hero-glow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">لماذا نحن؟</span>
+        <h2 class="section-title">مميزات <span class="gradient-text">استثنائية</span></h2>
+        <p class="section-subtitle">نقدم لك أفضل تجربة استضافة ممكنة</p>
+      </div>
+      <div class="features-grid">
+        <% features.forEach((feature, i) => { %>
+          <div class="feature-card" style="--delay: <%= i * 0.1 %>s">
+            <div class="feature-icon" style="background: linear-gradient(135deg, <%= feature.color %>, <%= feature.color %>88)">
+              <span><%= feature.icon %></span>
+            </div>
+            <h3 class="feature-title"><%= feature.title %></h3>
+            <p class="feature-desc"><%= feature.description %></p>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="section services" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">خدماتنا</span>
+        <h2 class="section-title">حلول <span class="gradient-text">متكاملة</span></h2>
+        <p class="section-subtitle">كل ما تحتاجه في مكان واحد</p>
+      </div>
+      <div class="services-grid">
+        <% services.forEach((service, i) => { %>
+          <div class="service-card" style="--delay: <%= i * 0.1 %>s">
+            <div class="service-icon" style="color: <%= service.color %>">
+              <span><%= service.icon %></span>
+            </div>
+            <h3 class="service-title"><%= service.title %></h3>
+            <p class="service-desc"><%= service.description %></p>
+            <a href="#contact" class="service-link">
+              اطلب الآن <i class="fas fa-arrow-left"></i>
+            </a>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="section pricing" id="plans">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">الأسعار</span>
+        <h2 class="section-title">خطط <span class="gradient-text">مرنة</span></h2>
+        <p class="section-subtitle">اختر الخطة المناسبة لمشروعك</p>
+      </div>
+      <div class="pricing-grid">
+        <% plans.forEach((plan, i) => { %>
+          <div class="pricing-card <%= plan.popular ? 'popular' : '' %>" style="--delay: <%= i * 0.15 %>s">
+            <% if (plan.popular) { %>
+              <div class="popular-badge">⭐ الأكثر طلباً</div>
+            <% } %>
+            <div class="plan-icon" style="color: <%= plan.color %>">
+              <span><%= plan.icon %></span>
+            </div>
+            <h3 class="plan-name"><%= plan.name %></h3>
+            <div class="plan-price">
+              <span class="price-currency">$</span>
+              <span class="price-num"><%= plan.price %></span>
+              <span class="price-period">/ <%= plan.period %></span>
+            </div>
+            <ul class="plan-features">
+              <li><i class="fas fa-check"></i> <%= plan.storage %> تخزين</li>
+              <li><i class="fas fa-check"></i> <%= plan.bandwidth %> باندويث</li>
+              <li><i class="fas fa-check"></i> <%= plan.websites %> مواقع</li>
+              <li><i class="fas fa-check"></i> <%= plan.email %> حسابات بريد</li>
+              <li><i class="fas fa-check"></i> دعم <%= plan.support %></li>
+              <% const feats = JSON.parse(plan.features) %>
+              <% feats.forEach(f => { %>
+                <li><i class="fas fa-check"></i> <%= f %></li>
+              <% }) %>
+            </ul>
+            <a href="#contact" class="btn <%= plan.popular ? 'btn-primary' : 'btn-outline' %> btn-block">
+              اشترك الآن
+            </a>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">آراء العملاء</span>
+        <h2 class="section-title">ماذا يقول <span class="gradient-text">عملاؤنا</span></h2>
+      </div>
+      <div class="testimonials-grid">
+        <% testimonials.forEach((t, i) => { %>
+          <div class="testimonial-card" style="--delay: <%= i * 0.1 %>s">
+            <div class="testimonial-rating">
+              <% for(let s = 0; s < t.rating; s++) { %>
+                <i class="fas fa-star"></i>
+              <% } %>
+            </div>
+            <p class="testimonial-text">"<%= t.message %>"</p>
+            <div class="testimonial-author">
+              <div class="author-avatar"><%= t.avatar %></div>
+              <div>
+                <div class="author-name"><%= t.name %></div>
+                <div class="author-role"><%= t.role %></div>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">تواصل معنا</span>
+        <h2 class="section-title">عندك <span class="gradient-text">سؤال؟</span></h2>
+        <p class="section-subtitle">فريقنا جاهز لمساعدتك 24/7</p>
+      </div>
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="contact-label">البريد الإلكتروني</div>
+              <div class="contact-value"><%= settings.contact_email %></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <div class="contact-label">الهاتف</div>
+              <div class="contact-value"><%= settings.contact_phone %></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fab fa-discord"></i></div>
+            <div>
+              <div class="contact-label">ديسكورد</div>
+              <div class="contact-value">انضم لسيرفرنا</div>
+            </div>
+          </div>
+          <div class="social-links">
+            <a href="<%= settings.twitter %>" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="<%= settings.instagram %>" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="<%= settings.discord %>" class="social-link"><i class="fab fa-discord"></i></a>
+          </div>
+        </div>
+        <form class="contact-form" action="/contact" method="POST">
+          <% if (typeof sent !== 'undefined' && sent) { %>
+            <div class="alert alert-success">✅ تم إرسال رسالتك بنجاح!</div>
+          <% } %>
+          <div class="form-group">
+            <input type="text" name="name" placeholder="اسمك الكريم" required>
+          </div>
+          <div class="form-group">
+            <input type="email" name="email" placeholder="بريدك الإلكتروني" required>
+          </div>
+          <div class="form-group">
+            <input type="text" name="subject" placeholder="الموضوع">
+          </div>
+          <div class="form-group">
+            <textarea name="message" rows="5" placeholder="رسالتك..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">
+            <span>إرسال الرسالة</span>
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="logo">
+            <span class="logo-icon">🌙</span>
+            <span class="logo-text"><%= settings.site_name %></span>
+          </div>
+          <p class="footer-desc"><%= settings.site_tagline %></p>
+        </div>
+        <div class="footer-col">
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="#features">المميزات</a></li>
+            <li><a href="#services">الخدمات</a></li>
+            <li><a href="#plans">الخطط</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>الخدمات</h4>
+          <ul>
+            <% services.slice(0, 4).forEach(s => { %>
+              <li><a href="#services"><%= s.title %></a></li>
+            <% }) %>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>تابعنا</h4>
+          <div class="social-links">
+            <a href="<%= settings.twitter %>" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="<%= settings.instagram %>" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="<%= settings.discord %>" class="social-link"><i class="fab fa-discord"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 <%= settings.site_name %>. جميع الحقوق محفوظة ❤️</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
